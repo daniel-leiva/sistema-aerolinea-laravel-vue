@@ -7,6 +7,8 @@ Aplicación web académica desarrollada con Laravel y Vue.js 3 para la consulta 
 | Portada e inicio de sesión | Listado de vuelos y respuesta API |
 | :---: | :---: |
 | ![Portada e inicio de sesión](docs/screenshots/Diapositiva38.JPG) | ![Listado de vuelos y respuesta API](docs/screenshots/Diapositiva39.JPG) |
+| **Reserva de vuelo y formulario de pago** | **Detalle de reserva y listado de reservas** |
+| ![Reserva de vuelo y formulario de pago](docs/screenshots/Diapositiva40.JPG) | ![Detalle de reserva y listado de reservas](docs/screenshots/Diapositiva41.JPG) |
 
 ## Características principales
 
@@ -23,7 +25,7 @@ Aplicación web académica desarrollada con Laravel y Vue.js 3 para la consulta 
 
 ## Contexto y estado del proyecto
 
-Proyecto académico orientado a la integración de endpoints REST en Laravel con vistas reactivas en Vue.js; no está preparado para producción ni para procesar pagos o datos personales reales.
+Proyecto académico orientado a la integración de endpoints REST en Laravel con vistas reactivas en Vue.js; no está preparado para producción ni para procesar pagos reales.
 
 Limitaciones comprobadas en el código actual:
 - Los endpoints en `routes/web.php` no aplican middleware de autenticación ni autorización, y las tablas `transaccion_vuelos` y `transaccion_hotels` almacenan campos de tarjeta (`numero_tarjeta`, `ccv_tarjeta`) en texto numérico plano sin tokenización ni cumplimiento PCI-DSS.
