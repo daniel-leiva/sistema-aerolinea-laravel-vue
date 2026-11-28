@@ -1,64 +1,36 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema Aerolínea (Laravel + Vue.js)
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web académica desarrollada con Laravel y Vue.js 3 para la consulta y reservación de vuelos, registro de transacciones y gestión API de aerolíneas y hoteles.
 
-## About Laravel
+## Vista previa
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Portada e inicio de sesión | Listado de vuelos y respuesta API |
+| :---: | :---: |
+| ![Portada e inicio de sesión](docs/screenshots/Diapositiva38.JPG) | ![Listado de vuelos y respuesta API](docs/screenshots/Diapositiva39.JPG) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Características principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Interfaz web con Blade, Bootstrap 5 y Vue.js 3 (CDN) para navegar por la portada (`/inicio`), consultar vuelos disponibles paginados (`/lista_vuelos`), reservar un vuelo (`/reservar_vuelo/{id}`) y listar vuelos reservados (`/vuelos_reservados`).
+- API interna en `routes/web.php` para gestión de **Aerolíneas**, **Vuelos** (búsqueda por fecha/origen/destino, listado paginado, detalle, creación, edición y eliminación) y **Reservas de vuelos**.
+- API interna para gestión de **Hoteles** (con tipos de habitación e imágenes relacionadas), **Reservas de hotel** y registro de **Transacciones de hotel y vuelo** (PayPal, Transferencia o Tarjeta de Crédito).
+- Esquema relacional en MySQL mediante migraciones Eloquent para aerolíneas, vuelos, reservas, hoteles, huéspedes, habitaciones y transacciones.
 
-## Learning Laravel
+## Tecnologías utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend:** PHP (`^8.0.2`), Laravel (`^9.19`), Laravel Sanctum (`^3.0`)
+- **Frontend:** Blade, Vue.js 3 (CDN), Bootstrap 5 (`5.2.1`), Bootstrap Icons, Vite (`^3.0.0`), Axios
+- **Base de datos:** MySQL (migraciones Eloquent)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Contexto y estado del proyecto
 
-## Laravel Sponsors
+Proyecto académico orientado a la integración de endpoints REST en Laravel con vistas reactivas en Vue.js; no está preparado para producción ni para procesar pagos o datos personales reales.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Limitaciones comprobadas en el código actual:
+- Los endpoints en `routes/web.php` no aplican middleware de autenticación ni autorización, y las tablas `transaccion_vuelos` y `transaccion_hotels` almacenan campos de tarjeta (`numero_tarjeta`, `ccv_tarjeta`) en texto numérico plano sin tokenización ni cumplimiento PCI-DSS.
+- En `reservar_vuelo.blade.php` la validación previa de longitud de tarjeta utiliza `.lenght` en lugar de `.length`, y las vistas de frontend consumen URLs locales fijas (`http://127.0.0.1:8000/api/...`).
+- La ruta raíz (`/`) está comentada en `routes/web.php` (la navegación inicia en `/inicio`) y no se incluyen seeders con datos iniciales ni pruebas automatizadas personalizadas.
+- Los recursos gráficos en `public/imagenes/` y el texto descriptivo de `inicio.blade.php` contienen referencias e imágenes de terceros utilizadas únicamente con fines académicos de demostración.
 
-### Premium Partners
+## Autor y colaboradores
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Daniel Alejandro Arita Leiva** — Desarrollo del proyecto (único contribuyente registrado en el historial Git).
